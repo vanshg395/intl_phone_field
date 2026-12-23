@@ -243,6 +243,12 @@ class IntlPhoneField extends StatefulWidget {
   /// If unset, defaults to [EdgeInsets.zero].
   final EdgeInsets flagsButtonMargin;
 
+  /// Whether landline number lengths are accepted in addition to the default limits.
+  ///
+  /// Only the number of digits is checked. Has no effect if
+  /// [disableLengthCheck] is true. Defaults to false.
+  final bool allowLandline;
+
   /// Enable the autofill hint for phone number.
   final bool disableAutoFillHints;
 
@@ -287,6 +293,7 @@ class IntlPhoneField extends StatefulWidget {
     this.showCountryFlag = true,
     this.cursorColor,
     this.disableLengthCheck = false,
+    this.allowLandline = false,
     this.flagsButtonPadding = EdgeInsets.zero,
     this.invalidNumberMessage = 'Invalid Mobile Number',
     this.cursorHeight,
@@ -429,14 +436,15 @@ class _IntlPhoneFieldState extends State<IntlPhoneField> {
       validator: (value) {
         if (value == null || !isNumeric(value)) return validatorMessage;
         if (!widget.disableLengthCheck) {
-          return value.length >= _selectedCountry.minLength && value.length <= _selectedCountry.maxLength
+          return value.length >= _selectedCountry.minLengthFor(allowLandline: widget.allowLandline) &&
+                  value.length <= _selectedCountry.maxLengthFor(allowLandline: widget.allowLandline)
               ? null
               : widget.invalidNumberMessage;
         }
 
         return validatorMessage;
       },
-      maxLength: widget.disableLengthCheck ? null : _selectedCountry.maxLength,
+      maxLength: widget.disableLengthCheck ? null : _selectedCountry.maxLengthFor(allowLandline: widget.allowLandline),
       keyboardType: widget.keyboardType,
       inputFormatters: widget.inputFormatters,
       enabled: widget.enabled,

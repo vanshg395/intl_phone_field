@@ -23,6 +23,26 @@ class TestWidget extends StatelessWidget {
 }
 
 void main() {
+  for (final allowLandline in [true, false]) {
+    testWidgets('allowLandline: $allowLandline', (WidgetTester tester) async {
+      final formKey = GlobalKey<FormState>();
+      await tester.pumpWidget(MaterialApp(
+        home: Scaffold(
+          body: Form(
+            key: formKey,
+            child: IntlPhoneField(initialCountryCode: 'DE', allowLandline: allowLandline),
+          ),
+        ),
+      ));
+
+      // Berlin landline: 8 digits; the default German limits are 9-13.
+      await tester.enterText(find.byType(TextFormField), '30123456');
+      expect(formKey.currentState!.validate(), allowLandline);
+      await tester.enterText(find.byType(TextFormField), '15123456789');
+      expect(formKey.currentState!.validate(), true);
+    });
+  }
+
   testWidgets('Test intl_phone_field setup with completeNumber', (WidgetTester tester) async {
     await tester.pumpWidget(const TestWidget(
       phoneNumber: '+447891234467',
@@ -41,8 +61,8 @@ void main() {
       countryCode: 'GG',
     ));
 
-    final countryCodeFinder = find.text('+44 1481');
-    final numberFinder = find.text('960194');
+    final countryCodeFinder = find.text('+44');
+    final numberFinder = find.text('1481960194');
 
     expect(countryCodeFinder, findsOneWidget);
     expect(numberFinder, findsOneWidget);

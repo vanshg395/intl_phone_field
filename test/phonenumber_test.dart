@@ -22,7 +22,7 @@ void main() {
     });
 
     test('create a Guernsey number', () {
-      PhoneNumber phoneNumber = PhoneNumber(countryISOCode: "GG", countryCode: "+441481", number: "960194");
+      PhoneNumber phoneNumber = PhoneNumber(countryISOCode: "GG", countryCode: "+44", number: "1481960194");
       String actual = phoneNumber.completeNumber;
       String expected = "+441481960194";
 
@@ -37,11 +37,17 @@ void main() {
       expect(country.regionCode, "");
     });
 
-    test('look up Guernsey as a country code', () {
-      Country country = PhoneNumber.getCountry("+441481960194");
-      expect(country.name, "Guernsey");
-      expect(country.code, "GG");
-      expect(country.regionCode, "1481");
+    test('shared dial codes resolve to the main country', () {
+      const expected = {
+        "+441481960194": "GB",
+        "+14155552671": "US",
+        "+79161234567": "RU",
+        "+358401234567": "FI",
+        "+4740612345": "NO",
+        "+262692123456": "RE",
+        "+390612345678": "IT",
+      };
+      expected.forEach((number, code) => expect(PhoneNumber.getCountry(number).code, code, reason: number));
     });
 
     test('create with empty complete number', () {
@@ -79,11 +85,11 @@ void main() {
       expect(phoneNumber.isValidNumber(), true);
     });
 
-    test('create Guernsey PhoneNumber from +441481960194', () {
+    test('create PhoneNumber from Guernsey number +441481960194', () {
       PhoneNumber phoneNumber = PhoneNumber.fromCompleteNumber(completeNumber: "+441481960194");
-      expect(phoneNumber.countryISOCode, "GG");
-      expect(phoneNumber.countryCode, "441481");
-      expect(phoneNumber.number, "960194");
+      expect(phoneNumber.countryISOCode, "GB");
+      expect(phoneNumber.countryCode, "44");
+      expect(phoneNumber.number, "1481960194");
       expect(phoneNumber.isValidNumber(), true);
     });
 

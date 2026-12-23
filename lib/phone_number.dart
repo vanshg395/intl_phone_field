@@ -40,13 +40,13 @@ class PhoneNumber {
     }
   }
 
-  bool isValidNumber() {
+  bool isValidNumber({bool allowLandline = false}) {
     Country country = getCountry(completeNumber);
-    if (number.length < country.minLength) {
+    if (number.length < country.minLengthFor(allowLandline: allowLandline)) {
       throw NumberTooShortException();
     }
 
-    if (number.length > country.maxLength) {
+    if (number.length > country.maxLengthFor(allowLandline: allowLandline)) {
       throw NumberTooLongException();
     }
     return true;

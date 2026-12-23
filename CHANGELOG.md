@@ -1,3 +1,12 @@
+## [3.3.1]
+
+- `allowLandline` parametresi eklendi (varsayılan `false`); `true` verilince sabit hat numara uzunlukları da kabul edilir.
+- Geçerli mobil numaraları reddeden ülke numara uzunlukları libphonenumber verisine göre düzeltildi.
+- Cayman Adaları (1345), Porto Riko (1) ve Vatikan (3906698) ülke kodları düzeltildi.
+- Ortak ülke kodlarında (+1, +7, +44, +47, +262, +358, +672) önce ana ülke seçilir.
+- "Campione d'Italia" adı "Italy" olarak düzeltildi.
+- Birleşik Krallık'ın eksik yazılmış Türkçe adı "Birleşik Krallık (İngiltere)" olarak düzeltildi.
+
 ## [3.3.0] - Release
 
 - Add `magnifierConfiguration` to customize the magnifier.
